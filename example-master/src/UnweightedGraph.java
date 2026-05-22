@@ -1,8 +1,8 @@
 import java.util.*;
 
-public class UnweightedGraph<Vertex> {
+public class UnweightedGraph<V> {
     private final boolean undirected;
-    private final Map<Vertex, List<Vertex>> map = new HashMap<>();
+    private final Map<V, List<V>> map = new HashMap<>();
 
     public UnweightedGraph() {
         this(true);
@@ -12,22 +12,21 @@ public class UnweightedGraph<Vertex> {
         this.undirected = undirected;
     }
 
-    public void addVertex(Vertex v) {
+    public void addVertex(V v) {
         if (hasVertex(v))
             return;
 
         map.put(v, new LinkedList<>());
     }
 
-    public void addEdge(Vertex source, Vertex dest) {
+    public void addEdge(V source, V dest) {
         if (!hasVertex(source))
             addVertex(source);
 
         if (!hasVertex(dest))
             addVertex(dest);
 
-        if (hasEdge(source, dest)
-                || source.equals(dest))
+        if (hasEdge(source, dest) || source.equals(dest))
             return; // reject parallels & self-loops
 
         map.get(source).add(dest);
@@ -42,7 +41,7 @@ public class UnweightedGraph<Vertex> {
 
     public int getEdgesCount() {
         int count = 0;
-        for (Vertex v : map.keySet()) {
+        for (V v : map.keySet()) {
             count += map.get(v).size();
         }
 
@@ -53,16 +52,16 @@ public class UnweightedGraph<Vertex> {
     }
 
 
-    public boolean hasVertex(Vertex v) {
+    public boolean hasVertex(V v) {
         return map.containsKey(v);
     }
 
-    public boolean hasEdge(Vertex source, Vertex dest) {
+    public boolean hasEdge(V source, V dest) {
         if (!hasVertex(source)) return false;
         return map.get(source).contains(dest);
     }
 
-    public List<Vertex> adjacencyList(Vertex v) {
+    public List<V> adjacencyList(V v) {
         if (!hasVertex(v)) return null;
 
         return map.get(v);
